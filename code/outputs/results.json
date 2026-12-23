@@ -1,0 +1,536 @@
+{
+  "audit": {
+    "n_rows": 21263,
+    "n_features": 81,
+    "missing_values": 0,
+    "exact_duplicate_rows": 66,
+    "rows_with_duplicated_X": 6093,
+    "n_unique_formulas": 15542,
+    "n_groups_identical_X": 15164,
+    "share_high_tc": 0.1858627663076706,
+    "tc_mean": 34.421219135352494,
+    "tc_median": 20.0,
+    "tc_min": 0.00021,
+    "tc_max": 185.0,
+    "within_group_tc_std_mean": 3.9253295181005763,
+    "n_groups_size_gt1": 2422
+  },
+  "top_corr": {
+    "wtd_std_ThermalConductivity": 0.7212710791834787,
+    "range_ThermalConductivity": 0.6876539119498927,
+    "range_atomic_radius": 0.6537590446423329,
+    "std_ThermalConductivity": 0.6536319815469753,
+    "wtd_mean_Valence": -0.6324010170934372,
+    "wtd_entropy_atomic_mass": 0.6269304016930852,
+    "wtd_gmean_Valence": -0.6156532964179624,
+    "wtd_entropy_atomic_radius": 0.6034939833331939,
+    "number_of_elements": 0.6010685709560271,
+    "range_fie": 0.6007903800812855
+  },
+  "split": {
+    "n_train": 16964,
+    "n_test": 4299,
+    "high_tc_train": 0.17920301815609527,
+    "high_tc_test": 0.212142358688067
+  },
+  "pca": {
+    "n_comp_80": 7,
+    "n_comp_90": 12,
+    "n_comp_95": 17,
+    "n_comp_99": 31,
+    "var_pc1": 0.3883140436390027,
+    "var_pc2": 0.1050996824445406,
+    "pc1_top_loadings": {
+      "range_fie": 0.16409389045401054,
+      "wtd_entropy_atomic_radius": 0.16395319451898419,
+      "range_atomic_radius": 0.16371324976050255,
+      "wtd_std_fie": 0.1634852529679623,
+      "wtd_std_atomic_radius": 0.160691304017397,
+      "entropy_Valence": 0.15935429845581364
+    },
+    "pc2_top_loadings": {
+      "gmean_atomic_radius": 0.228483138359032,
+      "mean_atomic_mass": 0.22690789183451598,
+      "mean_atomic_radius": 0.22101808850625443,
+      "gmean_atomic_mass": 0.21860755179803742,
+      "wtd_mean_atomic_mass": 0.20275279957854275,
+      "std_FusionHeat": -0.19750470095824865
+    }
+  },
+  "regression_cv": [
+    {
+      "model": "Baseline (mean)",
+      "fit_time_s": 0.0024225711822509766,
+      "root_mean_squared_error_mean": 34.03112890420328,
+      "root_mean_squared_error_std": 0.5335568244533005,
+      "mean_absolute_error_mean": 29.022155739447093,
+      "mean_absolute_error_std": 0.4803186307510038,
+      "r2_mean": -0.00027092124954064545,
+      "r2_std": 0.0002793006042443629
+    },
+    {
+      "model": "Ridge NumPy (from scratch)",
+      "fit_time_s": 0.022612905502319335,
+      "root_mean_squared_error_mean": 17.696655742902838,
+      "root_mean_squared_error_std": 0.3262755648983253,
+      "mean_absolute_error_mean": 13.391289946593833,
+      "mean_absolute_error_std": 0.20130926147260397,
+      "r2_mean": 0.729246032917173,
+      "r2_std": 0.012403269693694095
+    },
+    {
+      "model": "Ridge scikit-learn",
+      "fit_time_s": 0.020913314819335938,
+      "root_mean_squared_error_mean": 17.696655742902827,
+      "root_mean_squared_error_std": 0.3262755648982985,
+      "mean_absolute_error_mean": 13.391289946593862,
+      "mean_absolute_error_std": 0.20130926147255562,
+      "r2_mean": 0.7292460329171733,
+      "r2_std": 0.01240326969369404
+    },
+    {
+      "model": "PCA(95%) + Ridge",
+      "fit_time_s": 0.021185302734375,
+      "root_mean_squared_error_mean": 21.67733787898135,
+      "root_mean_squared_error_std": 0.287284914443997,
+      "mean_absolute_error_mean": 17.104274730149445,
+      "mean_absolute_error_std": 0.198943682600529,
+      "r2_mean": 0.5938730884312633,
+      "r2_std": 0.013729715517675415
+    },
+    {
+      "model": "Random Forest",
+      "fit_time_s": 12.136221075057984,
+      "root_mean_squared_error_mean": 9.842271876323704,
+      "root_mean_squared_error_std": 0.332304212341522,
+      "mean_absolute_error_mean": 5.710099925326206,
+      "mean_absolute_error_std": 0.17891133058851313,
+      "r2_mean": 0.9161546936135607,
+      "r2_std": 0.006384478508451078
+    },
+    {
+      "model": "HistGradientBoosting",
+      "fit_time_s": 1.7153757095336915,
+      "root_mean_squared_error_mean": 10.071430315164218,
+      "root_mean_squared_error_std": 0.2843676938144937,
+      "mean_absolute_error_mean": 6.001079677550409,
+      "mean_absolute_error_std": 0.11019314092391153,
+      "r2_mean": 0.9122861801880248,
+      "r2_std": 0.005194945016425711
+    }
+  ],
+  "ridge_alpha_grid_rmse": {
+    "0.01": 17.687153391114528,
+    "0.1": 17.686737953318243,
+    "1": 17.696655742902827,
+    "10": 17.75224635848127,
+    "100": 18.09672493379413,
+    "1000": 18.93774915895001
+  },
+  "leakage_check_random_kfold_hgb": {
+    "rmse": 9.615343867951312,
+    "r2": 0.9201418246670917
+  },
+  "regression_test": {
+    "Baseline (mean)": {
+      "rmse": 35.128686609654075,
+      "mae": 29.89649627364599,
+      "r2": -0.005960391930629472
+    },
+    "Ridge scikit-learn": {
+      "rmse": 17.90852810937708,
+      "mae": 13.82967802018596,
+      "r2": 0.7385571062282321
+    },
+    "Random Forest": {
+      "rmse": 9.85937342252201,
+      "mae": 5.708274218654942,
+      "r2": 0.920757952683443
+    },
+    "HistGradientBoosting": {
+      "rmse": 10.048717785185564,
+      "mae": 5.935118318202756,
+      "r2": 0.9176851189829021
+    }
+  },
+  "regression_mae_by_range": {
+    "<10 K": 2.4326941984854242,
+    "10–30 K": 5.61344724553738,
+    "30–77 K": 8.609548207090262,
+    "≥77 K": 8.975559455953015
+  },
+  "regression_perm_importance_top10": {
+    "range_ThermalConductivity": 17.916406598508097,
+    "wtd_gmean_ThermalConductivity": 3.023908195172527,
+    "range_atomic_radius": 2.9986096122801356,
+    "gmean_Density": 1.9019410669980226,
+    "wtd_std_ElectronAffinity": 1.8711731745154538,
+    "std_Density": 1.6769670128501324,
+    "std_atomic_mass": 1.15579526802239,
+    "wtd_entropy_ThermalConductivity": 1.0296440218964615,
+    "wtd_gmean_Valence": 0.9193697112436865,
+    "wtd_mean_Valence": 0.7478382870140173
+  },
+  "classification_cv": [
+    {
+      "model": "Baseline (majority class)",
+      "fit_time_s": 0.003374624252319336,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0,
+      "average_precision_mean": 0.17920302064739282,
+      "average_precision_std": 2.1131185737555126e-05
+    },
+    {
+      "model": "Baseline (stratified random)",
+      "fit_time_s": 0.0034268379211425783,
+      "balanced_accuracy_mean": 0.49842780481275,
+      "balanced_accuracy_std": 0.005735808521462199,
+      "f1_mean": 0.17477899934549007,
+      "f1_std": 0.009521130641125893,
+      "roc_auc_mean": 0.4984278048127499,
+      "roc_auc_std": 0.005735808521462219,
+      "average_precision_mean": 0.17883773249110102,
+      "average_precision_std": 0.0017337724640820093
+    },
+    {
+      "model": "Logistic NumPy (from scratch)",
+      "fit_time_s": 0.13887686729431153,
+      "balanced_accuracy_mean": 0.8942222372466795,
+      "balanced_accuracy_std": 0.00628711120275685,
+      "f1_mean": 0.6936729535579305,
+      "f1_std": 0.010527715633163967,
+      "roc_auc_mean": 0.9501445423995503,
+      "roc_auc_std": 0.0028444807684964565,
+      "average_precision_mean": 0.7725155115438288,
+      "average_precision_std": 0.012572539183993025
+    },
+    {
+      "model": "Logistic scikit-learn",
+      "fit_time_s": 0.249853515625,
+      "balanced_accuracy_mean": 0.894392511412252,
+      "balanced_accuracy_std": 0.0056210198233577575,
+      "f1_mean": 0.6934069246871727,
+      "f1_std": 0.010253309693066493,
+      "roc_auc_mean": 0.9499593373401456,
+      "roc_auc_std": 0.002907935764926171,
+      "average_precision_mean": 0.7718022866905764,
+      "average_precision_std": 0.012275260690751398
+    },
+    {
+      "model": "PCA(95%) + Logistic",
+      "fit_time_s": 0.06161999702453613,
+      "balanced_accuracy_mean": 0.8759942126876654,
+      "balanced_accuracy_std": 0.0012992206977604558,
+      "f1_mean": 0.6524560214799784,
+      "f1_std": 0.005153003000466578,
+      "roc_auc_mean": 0.9262472444955842,
+      "roc_auc_std": 0.0027557085205114303,
+      "average_precision_mean": 0.6829706197128432,
+      "average_precision_std": 0.014579435030807018
+    },
+    {
+      "model": "Random Forest",
+      "fit_time_s": 3.2620616912841798,
+      "balanced_accuracy_mean": 0.9335353475700023,
+      "balanced_accuracy_std": 0.003943426837787613,
+      "f1_mean": 0.8403765628136863,
+      "f1_std": 0.012117277484022625,
+      "roc_auc_mean": 0.9803722529129006,
+      "roc_auc_std": 0.003328373577810997,
+      "average_precision_mean": 0.8960271297832714,
+      "average_precision_std": 0.02473442664322904
+    },
+    {
+      "model": "HistGradientBoosting",
+      "fit_time_s": 7.104510402679443,
+      "balanced_accuracy_mean": 0.9313809748012698,
+      "balanced_accuracy_std": 0.005537610620745749,
+      "f1_mean": 0.8331099247047874,
+      "f1_std": 0.016760197728390176,
+      "roc_auc_mean": 0.9802205138987204,
+      "roc_auc_std": 0.002880919506236656,
+      "average_precision_mean": 0.9052871265117265,
+      "average_precision_std": 0.014264628477648398
+    }
+  ],
+  "classification_test": {
+    "Baseline (majority class)": {
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "confusion": [
+        [
+          3387,
+          0
+        ],
+        [
+          912,
+          0
+        ]
+      ]
+    },
+    "Logistic scikit-learn": {
+      "balanced_accuracy": 0.8823466854692089,
+      "f1": 0.7141693811074918,
+      "precision": 0.5680051813471503,
+      "recall": 0.9616228070175439,
+      "roc_auc": 0.9404168544331007,
+      "pr_auc": 0.7660284024056251,
+      "confusion": [
+        [
+          2720,
+          667
+        ],
+        [
+          35,
+          877
+        ]
+      ]
+    },
+    "Random Forest": {
+      "balanced_accuracy": 0.9222714947244106,
+      "f1": 0.845213849287169,
+      "precision": 0.7889733840304183,
+      "recall": 0.9100877192982456,
+      "roc_auc": 0.9783251169331656,
+      "pr_auc": 0.907899044679064,
+      "confusion": [
+        [
+          3165,
+          222
+        ],
+        [
+          82,
+          830
+        ]
+      ]
+    },
+    "HistGradientBoosting": {
+      "balanced_accuracy": 0.9287445806722298,
+      "f1": 0.8458852867830424,
+      "precision": 0.7758462946020128,
+      "recall": 0.9298245614035088,
+      "roc_auc": 0.9796061372430188,
+      "pr_auc": 0.9105206776160193,
+      "confusion": [
+        [
+          3142,
+          245
+        ],
+        [
+          64,
+          848
+        ]
+      ]
+    },
+    "HGB Regressor thresholded at 77 K": {
+      "balanced_accuracy": 0.8663528701070657,
+      "f1": 0.8167354154390101,
+      "precision": 0.8828025477707007,
+      "recall": 0.7598684210526315,
+      "roc_auc": 0.9746840667878731,
+      "pr_auc": 0.9054217299117123,
+      "confusion": [
+        [
+          3295,
+          92
+        ],
+        [
+          219,
+          693
+        ]
+      ]
+    }
+  },
+  "numpy_vs_sklearn": {
+    "ridge": {
+      "max_abs_coef_diff": 9.273559697930978e-11,
+      "intercept_diff": 0.0,
+      "rmse_test_numpy": 17.90852810937709,
+      "rmse_test_sklearn": 17.90852810937708,
+      "r2_test_numpy": 0.7385571062282319,
+      "r2_test_sklearn": 0.7385571062282321,
+      "fit_time_numpy_s": 0.008352041244506836,
+      "fit_time_sklearn_s": 0.01066732406616211
+    },
+    "logistic": {
+      "max_abs_coef_diff": 4.531177927247221e-05,
+      "intercept_diff": 3.792316241835181e-05,
+      "newton_iterations": 14,
+      "pred_agreement_test": 1.0,
+      "roc_auc_numpy": 0.9404501991619141,
+      "roc_auc_sklearn": 0.9404501991619141,
+      "bal_acc_numpy": 0.8803013262784951,
+      "bal_acc_sklearn": 0.8803013262784951,
+      "fit_time_numpy_s": 0.14098191261291504,
+      "fit_time_sklearn_s": 1.0626959800720215
+    }
+  },
+  "kmeans_k_selection": [
+    {
+      "k": 2,
+      "inertia": 878513.067025807,
+      "silhouette": 0.3545811601421665,
+      "nmi": 0.1910145374089491,
+      "ari": 0.027891345727727505
+    },
+    {
+      "k": 3,
+      "inertia": 770952.0238785613,
+      "silhouette": 0.3202614050538741,
+      "nmi": 0.16625353309332497,
+      "ari": -0.049515907894563095
+    },
+    {
+      "k": 4,
+      "inertia": 708468.7085325052,
+      "silhouette": 0.31457483883083037,
+      "nmi": 0.1687856471426692,
+      "ari": -0.04713182693891983
+    },
+    {
+      "k": 5,
+      "inertia": 656862.3077206067,
+      "silhouette": 0.26712336251548024,
+      "nmi": 0.1224381851206121,
+      "ari": -0.018151927637682946
+    },
+    {
+      "k": 6,
+      "inertia": 609333.347728915,
+      "silhouette": 0.2756053407599018,
+      "nmi": 0.14392759535393207,
+      "ari": -0.011301568160521459
+    },
+    {
+      "k": 7,
+      "inertia": 572989.435036615,
+      "silhouette": 0.277620087320667,
+      "nmi": 0.13479218448615704,
+      "ari": -0.030836863025933026
+    },
+    {
+      "k": 8,
+      "inertia": 542832.6303291474,
+      "silhouette": 0.28846477205019966,
+      "nmi": 0.13000556586944267,
+      "ari": -0.037033173875073586
+    },
+    {
+      "k": 9,
+      "inertia": 514505.1679650947,
+      "silhouette": 0.29695827879654924,
+      "nmi": 0.12621296811973917,
+      "ari": -0.04112560551955136
+    },
+    {
+      "k": 10,
+      "inertia": 494267.48953509924,
+      "silhouette": 0.23943092796690454,
+      "nmi": 0.11340070171868505,
+      "ari": -0.008856312644782191
+    }
+  ],
+  "k_best_silhouette": 2,
+  "clustering": {
+    "KMeans (k silhouette)": {
+      "k": 2,
+      "nmi_train": 0.1910145374089491,
+      "ari_train": 0.027891345727727505,
+      "nmi_test": 0.20233435808181865,
+      "ari_test": 0.022838472015722772,
+      "silhouette": 0.3545811601421665
+    },
+    "KMeans (k=4)": {
+      "k": 4,
+      "nmi_train": 0.1687856471426692,
+      "ari_train": -0.04713182693891983,
+      "nmi_test": 0.184006546817699,
+      "ari_test": -0.05373057955975947,
+      "silhouette": 0.31457483883083037
+    },
+    "GMM (4 components)": {
+      "k": 4,
+      "nmi_train": 0.09093837474077486,
+      "ari_train": 0.016655075682258186,
+      "nmi_test": 0.11299190390783183,
+      "ari_test": 0.013203201988492105,
+      "silhouette": 0.23469858612062877
+    },
+    "Ward HAC (4, 6,000 subsample)": {
+      "k": 4,
+      "nmi_train": 0.14690035343666735,
+      "ari_train": -0.02706212542426761,
+      "nmi_test": null,
+      "ari_test": null,
+      "silhouette": 0.3049834742926812
+    }
+  },
+  "cluster_profiles_k4": [
+    {
+      "cluster": 0,
+      "n": 8441,
+      "Tc_median": 61.0,
+      "high_Tc_share": 0.359,
+      "number_of_elements": 5.144,
+      "wtd_mean_atomic_mass": 61.14,
+      "wtd_mean_Valence": 2.229,
+      "wtd_mean_ThermalConductivity": 96.144,
+      "range_atomic_radius": 191.349,
+      "wtd_entropy_atomic_mass": 1.345,
+      "Cu_and_O_share": 0.977,
+      "Fe_share": 0.041
+    },
+    {
+      "cluster": 1,
+      "n": 3345,
+      "Tc_median": 7.34,
+      "high_Tc_share": 0.001,
+      "number_of_elements": 3.821,
+      "wtd_mean_atomic_mass": 75.419,
+      "wtd_mean_Valence": 3.975,
+      "wtd_mean_ThermalConductivity": 50.78,
+      "range_atomic_radius": 125.429,
+      "wtd_entropy_atomic_mass": 1.015,
+      "Cu_and_O_share": 0.005,
+      "Fe_share": 0.423
+    },
+    {
+      "cluster": 2,
+      "n": 3773,
+      "Tc_median": 3.8,
+      "high_Tc_share": 0.0,
+      "number_of_elements": 2.357,
+      "wtd_mean_atomic_mass": 110.372,
+      "wtd_mean_Valence": 4.485,
+      "wtd_mean_ThermalConductivity": 71.091,
+      "range_atomic_radius": 38.956,
+      "wtd_entropy_atomic_mass": 0.553,
+      "Cu_and_O_share": 0.0,
+      "Fe_share": 0.016
+    },
+    {
+      "cluster": 3,
+      "n": 1405,
+      "Tc_median": 8.7,
+      "high_Tc_share": 0.001,
+      "number_of_elements": 3.185,
+      "wtd_mean_atomic_mass": 41.217,
+      "wtd_mean_Valence": 3.387,
+      "wtd_mean_ThermalConductivity": 94.031,
+      "range_atomic_radius": 117.21,
+      "wtd_entropy_atomic_mass": 0.799,
+      "Cu_and_O_share": 0.007,
+      "Fe_share": 0.048
+    }
+  ],
+  "share_cuprate_among_high_tc": 0.9972165991902834,
+  "share_cuprate_among_low_tc": 0.3807405695800358
+}

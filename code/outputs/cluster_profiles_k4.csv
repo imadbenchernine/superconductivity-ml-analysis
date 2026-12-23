@@ -1,0 +1,5 @@
+cluster,n,Tc_median,high_Tc_share,number_of_elements,wtd_mean_atomic_mass,wtd_mean_Valence,wtd_mean_ThermalConductivity,range_atomic_radius,wtd_entropy_atomic_mass,Cu_and_O_share,Fe_share
+0,8441,61.0,0.359,5.144,61.14,2.229,96.144,191.349,1.345,0.977,0.041
+1,3345,7.34,0.001,3.821,75.419,3.975,50.78,125.429,1.015,0.005,0.423
+2,3773,3.8,0.0,2.357,110.372,4.485,71.091,38.956,0.553,0.0,0.016
+3,1405,8.7,0.001,3.185,41.217,3.387,94.031,117.21,0.799,0.007,0.048
